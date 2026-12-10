@@ -1,14 +1,350 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>SICKANDPANIK</title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <div class="splash-image">
-            <img src="media/splash.png" alt="">
-        </div>
-    </body>
+    <title>Denis Shabanov</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;700&family=Ysabeau:wght@800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #ededed;
+            --text: #7c7c7c;
+            --subtitle: #cccccc;
+            --logo: #a7a7a7;
+            --link: #6eb3de;
+
+            --sidebar-width: 38.196601125010515%;
+            --logo-size: 40px;
+            --body-size: 16px;
+            --gutter: 18px;
+            --top-offset: 110px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Fira Sans", sans-serif;
+            font-size: var(--body-size);
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            position: relative;
+            overflow: hidden;
+            padding: var(--top-offset) var(--gutter) 40px 20px;
+            text-align: right;
+        }
+
+        /* Logo */
+
+        .logo {
+            position: relative;
+            isolation: isolate;
+            display: inline-block;
+
+            margin: 0 0 0.65em;
+
+            font-family: "Ysabeau", sans-serif;
+            font-size: var(--logo-size);
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--logo);
+            white-space: nowrap;
+
+            letter-spacing: -0.04em;
+        }
+
+        /* Proportional elliptical glow */
+
+        .logo::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            pointer-events: none;
+
+            left: -38.17%;
+            top: 58.75%;
+            width: 200.0%;
+            height: 47.92%;
+
+            border-radius: 50%;
+
+            background: radial-gradient(
+                ellipse at 50% 100%,
+                #63cde9c9 0%,
+                #8cd8ed80 24%,
+                #b1e3ed30 55%,
+                transparent 80%
+            );
+
+            filter: blur(0.055em);
+        }
+
+        /* Navigation */
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .navigation a[aria-current="page"] {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        /* Legal information */
+
+        .footer {
+            margin-top: 70px;
+
+            font-family: "Fira Sans", sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            font-style: normal;
+            line-height: 19px;
+
+            color: var(--subtitle);
+            filter: url(#footer-inner-shadow);
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        .footer p + p {
+            margin-top: 19px;
+        }
+
+        .footer strong {
+            font-weight: 700;
+        }
+
+        .footer strong,
+        .footer b,
+        .footer a {
+            color: inherit;
+        }
+
+        .footer a {
+            text-decoration: underline;
+            overflow-wrap: anywhere;
+        }
+
+        /* Main content */
+
+        .content {
+            position: relative;
+            z-index: 1;
+            min-width: 0;
+
+            background: var(--background);
+            box-shadow: -8px 0 24px rgba(0, 0, 0, 0.045);
+
+            padding:
+                calc(var(--top-offset) + var(--logo-size) * 1.85)
+                var(--gutter)
+                40px;
+        }
+
+        .content p {
+            max-width: 65ch;
+            margin: 0;
+        }
+
+        /* Tablet */
+
+        @media (max-width: 900px) {
+            :root {
+                --logo-size: 32px;
+                --top-offset: 70px;
+                --gutter: 14px;
+                --body-size: 15px;
+            }
+
+            .footer {
+                font-size: 14px;
+                line-height: 17px;
+                margin-top: 50px;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 680px) {
+            :root {
+                --logo-size: 36px;
+                --body-size: 16px;
+                --gutter: 24px;
+            }
+
+            .layout {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto auto 1fr auto;
+            }
+
+            .sidebar {
+                display: contents;
+            }
+
+            .logo {
+                grid-row: 1;
+                justify-self: start;
+                margin: 32px var(--gutter) 24px;
+                white-space: normal;
+            }
+
+            .navigation {
+                grid-row: 2;
+                flex-direction: row;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 24px;
+                padding: 0 var(--gutter) 24px;
+            }
+
+            .content {
+                grid-row: 3;
+                padding: 24px var(--gutter);
+                box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.035);
+            }
+
+            .content p {
+                max-width: 100%;
+                line-height: 1.5;
+            }
+
+            .footer {
+                grid-row: 4;
+                margin: 32px var(--gutter);
+                text-align: left;
+                font-size: 14px;
+                line-height: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SVG filter for the footer's engraved text effect -->
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="0"
+        height="0"
+        aria-hidden="true"
+        style="position: absolute"
+    >
+        <defs>
+            <filter
+                id="footer-inner-shadow"
+                x="-10%"
+                y="-10%"
+                width="120%"
+                height="120%"
+                color-interpolation-filters="sRGB"
+            >
+                <feOffset
+                    in="SourceAlpha"
+                    dx="0"
+                    dy="1"
+                    result="shifted"
+                />
+
+                <feComposite
+                    in="SourceAlpha"
+                    in2="shifted"
+                    operator="out"
+                    result="edge"
+                />
+
+                <feFlood
+                    flood-color="#000000"
+                    flood-opacity="0.09"
+                    result="shadow"
+                />
+
+                <feComposite
+                    in="shadow"
+                    in2="edge"
+                    operator="in"
+                    result="inner"
+                />
+
+                <feComposite
+                    in="inner"
+                    in2="SourceGraphic"
+                    operator="over"
+                />
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <h1 class="logo">Denis Shabanov</h1>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="/" aria-current="page">Home</a>
+                <a href="/cv">Curriculum vitae</a>
+            </nav>
+
+            <footer class="footer">
+                <p>
+                    <strong>Diensteanbieter</strong><br>
+                    Denis Shabanov<br>
+                    Brückenstraße 10a<br>
+                    10179 Berlin
+                </p>
+
+                <p>
+                    <strong>Kontaktmöglichkeiten</strong><br>
+                    <a href="mailto:shadenis2015@gmail.com">
+                        shadenis2015@gmail.com
+                    </a>
+                </p>
+            </footer>
+
+        </aside>
+
+        <main class="content">
+            <p>
+                Hi! My name is Denis.<br/>
+                Nice to meet you here!
+            </p>
+        </main>
+
+    </div>
+
+</body>
 </html>
